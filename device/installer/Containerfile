@@ -18,7 +18,7 @@ FROM tools AS rootfs
 RUN apk add --root=/rootfs --arch=aarch64 --initdb --no-scripts --no-cache \
       --keys-dir=/usr/share/apk/keys/aarch64 \
       --repository=https://dl-cdn.alpinelinux.org/alpine/v3.24/main \
-      busybox=1.37.0-r31 python3=3.14.10-r2 ca-certificates-bundle=20261020-r0 \
+      busybox=1.37.0-r32 python3=3.14.10-r2 ca-certificates-bundle=20261020-r0 \
  && rm -f /rootfs/var/log/apk.log \
  && install -d -m 0755 /rootfs/usr/share/dekoi
 COPY --chmod=0644 image.json /rootfs/usr/share/dekoi/image.json
