@@ -2,7 +2,7 @@
 # The publishable key is public by design (anon role, RLS); it is built in so
 # it can be rotated for the whole fleet with an image update.
 # check=skip=SecretsUsedInArgOrEnv
-FROM docker.io/library/python:3.13-slim-trixie@sha256:09a17cad02668ae61ece136b4fd36ac3849e14f670ebedb637ea3e15580525bc
+FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 ARG DEKOI_API_URL=""
 # hadolint ignore=DL3064
 ARG DEKOI_API_KEY=""
