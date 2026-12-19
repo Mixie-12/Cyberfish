@@ -4,7 +4,7 @@
 # network (NetBIOS names, mDNS, WS-Discovery). The persona (canary/persona,
 # ADR 0035) is filled into the configuration, OpenCanary's included, and the
 # bait files at build time.
-FROM docker.io/library/python:3.13-slim-trixie@sha256:09a17cad02668ae61ece136b4fd36ac3849e14f670ebedb637ea3e15580525bc AS build
+FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends build-essential \
  && rm -rf /var/lib/apt/lists/*
@@ -20,7 +20,7 @@ WORKDIR /tmp/canary
 RUN python render.py persona/persona.json /tmp/rendered opencanary.conf persona/smb.conf \
     persona/avahi-daemon.conf persona/skin persona/public
 
-FROM docker.io/library/python:3.13-slim-trixie@sha256:09a17cad02668ae61ece136b4fd36ac3849e14f670ebedb637ea3e15580525bc
+FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 # avahi-daemon refuses to start unless its runtime directory belongs to its
 # own user; Podman copies /run from the image into the container's tmpfs.
 RUN apt-get update \
