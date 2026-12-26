@@ -3,7 +3,7 @@
 #   docker build -f installer/Containerfile -o out .
 # writes out/dekoi-installer.zip. The check stage runs arm64 binaries, on
 # purpose, so the builder needs QEMU (Docker Desktop has it; CI sets it up).
-FROM docker.io/library/alpine:3.24@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a AS tools
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS tools
 RUN apk add --no-cache python3=3.14.10-r2 mtools=4.0.49-r0 e2fsprogs-extra=1.47.4-r0
 
 # Kernels, firmware and device trees from the pinned image.
@@ -34,7 +34,7 @@ RUN python3 -I /build/bundle.py pack /rootfs /card /out/dekoi-installer.zip
 # The bundle's own Python and busybox start, unpacked from the zip, and find
 # what the installer uses.
 # hadolint ignore=DL3029
-FROM --platform=linux/arm64 docker.io/library/alpine:3.24@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a AS check
+FROM --platform=linux/arm64 docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS check
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 COPY --from=bundle /out/dekoi-installer.zip /
 WORKDIR /rootfs
